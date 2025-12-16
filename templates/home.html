@@ -1,0 +1,112 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Главная - Система учёта научного оборудования{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-flask text-primary"></i>
+                Система учёта научного оборудования
+            </h1>
+            
+            <p class="lead">
+                Комплексная система для управления научным оборудованием, 
+                сбора данных об экспериментах и учёта публикаций
+            </p>
+            
+            <hr class="my-4">
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body text-center">
+                            <i class="fas fa-microscope fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Каталог оборудования</h5>
+                            <p class="card-text">
+                                Учёт всего научного оборудования с характеристиками, 
+                                статусом и историей обслуживания
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <i class="fas fa-vial fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Эксперименты</h5>
+                            <p class="card-text">
+                                Система сбора данных об экспериментах с поддержкой 
+                                черновиков и прикрепления файлов
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-info">
+                        <div class="card-body text-center">
+                            <i class="fas fa-book fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Публикации</h5>
+                            <p class="card-text">
+                                Учёт научных публикаций с привязкой к экспериментам 
+                                и оборудованию
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% if not user.is_authenticated %}
+                <div class="mt-5">
+                    <a href="{% url 'users:register' %}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </a>
+                    <a href="{% url 'users:login' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </a>
+                </div>
+            {% else %}
+                <div class="mt-5">
+                    <a href="{% url 'experiments:dashboard' %}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-tachometer-alt"></i> Перейти к дашборду
+                    </a>
+                    <a href="{% url 'experiments:create' %}" class="btn btn-success btn-lg">
+                        <i class="fas fa-plus-circle"></i> Создать эксперимент
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Преимущества системы</h2>
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <i class="fas fa-shield-alt fa-2x text-warning mb-2"></i>
+                <h5>Безопасность</h5>
+                <p class="small">Разделение прав доступа и защита данных</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <i class="fas fa-file-excel fa-2x text-success mb-2"></i>
+                <h5>Экспорт данных</h5>
+                <p class="small">Экспорт в Excel для анализа</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <i class="fas fa-mail-bulk fa-2x text-info mb-2"></i>
+                <h5>Уведомления</h5>
+                <p class="small">Email уведомления о событиях</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <i class="fas fa-chart-bar fa-2x text-primary mb-2"></i>
+                <h5>Аналитика</h5>
+                <p class="small">Статистика использования оборудования</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
